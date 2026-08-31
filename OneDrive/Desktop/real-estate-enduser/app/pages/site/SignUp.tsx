@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
 import { z } from "zod";
 import { toast } from "sonner";
-import SiteLayout from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Check, Building2, ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const schema = z.object({
   companyName: z.string().trim().min(2, "اسم الشركة قصير").max(120),
@@ -17,7 +17,7 @@ const schema = z.object({
 const planLabels = { basic: "أساسى", pro: "احترافى", enterprise: "مؤسسى" } as const;
 
 const SignUp = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [form, setForm] = useState({
     companyName: "",
     fullName: "",
@@ -35,7 +35,7 @@ const SignUp = () => {
     setTimeout(() => {
       setLoading(false);
       toast.success(`تم إنشاء حساب ${form.companyName} بنجاح! ابدأ تجربتك.`);
-      navigate("/onboarding");
+      router.push("/onboarding");
     }, 900);
   };
 
@@ -43,7 +43,7 @@ const SignUp = () => {
     "w-full bg-[hsl(220_30%_5%)] border border-[hsl(40_30%_25%/0.3)] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-[hsl(40_70%_60%)] placeholder:text-[hsl(40_10%_55%)] transition-colors";
 
   return (
-    <SiteLayout>
+    <>
       <section className="pt-32 pb-20">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -122,11 +122,10 @@ const SignUp = () => {
                         key={k}
                         type="button"
                         onClick={() => setForm({ ...form, plan: k })}
-                        className={`p-3 rounded-lg text-sm font-semibold border transition-all ${
-                          form.plan === k
-                            ? "gold-gradient text-[hsl(220_30%_10%)] border-transparent"
-                            : "bg-[hsl(220_30%_5%)] border-[hsl(40_30%_25%/0.3)] text-[hsl(40_15%_85%)] hover:border-[hsl(40_70%_60%)]"
-                        }`}
+                        className={`p-3 rounded-lg text-sm font-semibold border transition-all ${form.plan === k
+                          ? "gold-gradient text-[hsl(220_30%_10%)] border-transparent"
+                          : "bg-[hsl(220_30%_5%)] border-[hsl(40_30%_25%/0.3)] text-[hsl(40_15%_85%)] hover:border-[hsl(40_70%_60%)]"
+                          }`}
                       >
                         {planLabels[k]}
                       </button>
@@ -141,14 +140,14 @@ const SignUp = () => {
 
                 <p className="text-xs text-center text-[hsl(40_10%_55%)] mt-2">
                   عندك حساب بالفعل؟{" "}
-                  <Link to="/admin" className="gold-text hover:underline">سجّل الدخول</Link>
+                  <Link href="/admin" className="gold-text hover:underline">سجّل الدخول</Link>
                 </p>
               </form>
             </div>
           </div>
         </div>
       </section>
-    </SiteLayout>
+    </>
   );
 };
 

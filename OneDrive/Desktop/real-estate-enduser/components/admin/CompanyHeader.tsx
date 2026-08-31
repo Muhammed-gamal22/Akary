@@ -1,11 +1,11 @@
-import { Bell, Search } from "lucide-react";
-import { useParams } from "react-router-dom";
 import { useCompanies } from "@/contexts/CompaniesContext";
+import { Bell, Search } from "lucide-react";
+import { useParams } from "next/navigation";
 
 const CompanyHeader = ({ subtitle }: { subtitle?: string }) => {
   const { companyId = "" } = useParams();
   const { getCompany } = useCompanies();
-  const company = getCompany(companyId);
+  const company = getCompany(companyId as string);
 
   return (
     <header className="flex items-center justify-between mb-8">

@@ -4,17 +4,19 @@ import { Building2, Menu, X, LogIn } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
-
-
+import Link from "next/link"
 const navItems = [
   { to: "/", label: "الرئيسية" },
-  { to: "/features", label: "المميزات" },
-  { to: "/pricing", label: "الأسعار" },
-  { to: "/customers", label: "العملاء" },
-  { to: "/resources", label: "المصادر" },
+  { to: "/properties", label: "العقارات" },
+  { to: "/projects", label: "المشاريع" },
   { to: "/about", label: "من نحن" },
-  { to: "/contact", label: "تواصل" },
+  { to: "/contact", label: "تواصل معنا" }
+  // { to: "/features", label: "المميزات" },
+  // { to: "/pricing", label: "الأسعار" },
+  // { to: "/customers", label: "العملاء" },
+  // { to: "/resources", label: "المصادر" },
+  // { to: "/about", label: "من نحن" },
+  // { to: "/contact", label: "تواصل" },
 ];
 
 const SiteNavbar = () => {

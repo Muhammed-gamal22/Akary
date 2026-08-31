@@ -1,7 +1,6 @@
-import SiteLayout from "@/app/(public)/layout";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Target, Heart, Compass, Award, Users, Rocket } from "lucide-react";
-import Link from "next/link";
 
 const values = [
     { i: Heart, t: "قرب من العميل", d: "بنبنى المنتج مع عملاءنا، ونسمع ملاحظاتهم أسبوعياً." },
@@ -19,7 +18,7 @@ const team = [
 
 const About = () => {
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">من نحن</p>
@@ -131,7 +130,7 @@ const About = () => {
                     </Button>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

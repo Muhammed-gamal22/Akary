@@ -1,5 +1,4 @@
 
-import SiteLayout from "@/app/(public)/layout";
 import { Button } from "@/components/ui/button";
 import {
     Building2, Users, BarChart3, Layers, Shield, Zap, MessageSquare, FileText,
@@ -48,7 +47,7 @@ const groups = [
 
 const Features = () => {
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">المميزات</p>
@@ -57,24 +56,26 @@ const Features = () => {
                 </div>
             </section>
 
-            {groups.map((g, gi) => (
-                <section key={gi} className={`py-20 ${gi % 2 === 1 ? "bg-[hsl(220_30%_5%)]" : ""}`}>
-                    <div className="container mx-auto">
-                        <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-10">{g.title}</h2>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {g.items.map((it, i) => (
-                                <div key={i} className="lux-card rounded-2xl p-6 hover:luxury-shadow transition-all group">
-                                    <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                        <it.i className="w-5 h-5 text-[hsl(220_30%_10%)]" />
+            {
+                groups.map((g, gi) => (
+                    <section key={gi} className={`py-20 ${gi % 2 === 1 ? "bg-[hsl(220_30%_5%)]" : ""}`}>
+                        <div className="container mx-auto">
+                            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-10">{g.title}</h2>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {g.items.map((it, i) => (
+                                    <div key={i} className="lux-card rounded-2xl p-6 hover:luxury-shadow transition-all group">
+                                        <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                            <it.i className="w-5 h-5 text-[hsl(220_30%_10%)]" />
+                                        </div>
+                                        <h3 className="font-heading font-bold text-white mb-2">{it.t}</h3>
+                                        <p className="text-sm text-[hsl(40_10%_65%)] leading-relaxed">{it.d}</p>
                                     </div>
-                                    <h3 className="font-heading font-bold text-white mb-2">{it.t}</h3>
-                                    <p className="text-sm text-[hsl(40_10%_65%)] leading-relaxed">{it.d}</p>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                </section>
-            ))}
+                    </section>
+                ))
+            }
 
             <section className="py-20 border-t border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center">
@@ -85,7 +86,7 @@ const Features = () => {
                     </Button>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

@@ -1,10 +1,9 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import SiteLayout from "@/app/(public)/layout";
 import LeadForm from "@/components/site/LeadForm";
 
 const Contact = () => {
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-12 bg-[hsl(220_30%_5%)] border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-4">تواصل معنا</p>
@@ -66,7 +65,7 @@ const Contact = () => {
                     </div>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

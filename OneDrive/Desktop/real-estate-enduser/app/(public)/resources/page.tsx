@@ -1,5 +1,4 @@
 "use client";
-import SiteLayout from "@/app/(public)/layout";
 import { Button } from "@/components/ui/button";
 import { BookOpen, FileText, Video, HelpCircle, ArrowLeft, Calendar } from "lucide-react";
 import Link from "next/link";
@@ -44,7 +43,7 @@ const resources = [
 
 const Resources = () => {
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">الموارد والمدونة</p>
@@ -54,7 +53,6 @@ const Resources = () => {
                     <p className="text-lg text-[hsl(40_15%_85%)]">مقالات، أدلة، وفيديوهات لمساعدتك على تحقيق أقصى استفادة من عقارى.</p>
                 </div>
             </section>
-
             {/* Resource categories */}
             <section className="py-16">
                 <div className="container mx-auto">
@@ -75,7 +73,6 @@ const Resources = () => {
                     </div>
                 </div>
             </section>
-
             {/* Blog articles */}
             <section className="py-16 bg-[hsl(220_30%_5%)] border-y border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto">
@@ -104,7 +101,6 @@ const Resources = () => {
                     </div>
                 </div>
             </section>
-
             {/* Newsletter */}
             <section className="py-20">
                 <div className="container mx-auto">
@@ -126,7 +122,7 @@ const Resources = () => {
                     </div>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

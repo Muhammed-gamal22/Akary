@@ -75,9 +75,8 @@ const CompanyShell = ({ children, subtitle }: { children: ReactNode; subtitle?: 
                   key={t.label}
                   to={path}
                   end={t.path === ""}
-                  className={`relative flex items-center gap-2 px-4 py-4 text-sm font-medium whitespace-nowrap transition-colors ${
-                    isActive ? "text-[hsl(40_70%_60%)]" : "text-[hsl(40_15%_75%)] hover:text-[hsl(40_70%_60%)]"
-                  }`}
+                  className={`relative flex items-center gap-2 px-4 py-4 text-sm font-medium whitespace-nowrap transition-colors ${isActive ? "text-[hsl(40_70%_60%)]" : "text-[hsl(40_15%_75%)] hover:text-[hsl(40_70%_60%)]"
+                    }`}
                 >
                   <t.icon className="w-4 h-4" />
                   {t.label}

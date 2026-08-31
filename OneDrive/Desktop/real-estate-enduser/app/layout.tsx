@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import SiteNavbar from "@/components/site/SiteNavbar";
+import SiteFooter from "@/components/site/SiteFooter";
+import WhatsAppFloat from "@/components/site/WhatsAppFloat";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { CompaniesProvider } from "@/contexts/CompaniesContext";
+import { BrowseProvider } from "@/contexts/BrowseContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +30,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} h-full  antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div className="min-h-screen bg-[hsl(220_30%_7%)] text-[hsl(40_30%_95%)] font-body">
+          <AuthProvider>
+            <BrowseProvider>
+              <CompaniesProvider>
+                <SiteNavbar />
+                <main>{children}</main>
+                <SiteFooter />
+                <WhatsAppFloat />
+              </CompaniesProvider>
+            </BrowseProvider>
+          </AuthProvider>
+        </div>
+      </body>
     </html>
   );
 }

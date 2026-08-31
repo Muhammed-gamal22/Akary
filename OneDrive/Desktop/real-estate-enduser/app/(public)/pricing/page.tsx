@@ -1,6 +1,5 @@
 "use client"
 import { useState } from "react";
-import SiteLayout from "@/app/(public)/layout";
 import { Button } from "@/components/ui/button";
 import { Check, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -66,7 +65,7 @@ const Pricing = () => {
     const [yearly, setYearly] = useState(true);
 
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-12 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border gold-border bg-[hsl(220_30%_5%/0.4)] mb-4">
@@ -144,7 +143,7 @@ const Pricing = () => {
                     </div>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

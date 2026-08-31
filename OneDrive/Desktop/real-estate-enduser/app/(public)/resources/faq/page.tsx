@@ -1,11 +1,8 @@
 import { useState } from "react";
-import SiteLayout from "@/app/(public)/layout";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import Link from "next/link";
-
 const categories = ["الكل", "عام", "الفواتير والاشتراك", "التقنية والأمان", "المميزات", "الدعم"];
-
 const faqs = [
     { c: "عام", q: "إيه هى منصة عقارى؟", a: "منصة SaaS متكاملة تساعد الشركات العقارية على إدارة العقارات، المشاريع، الوحدات، العملاء المحتملين والفريق من مكان واحد." },
     { c: "عام", q: "لمين المنصة مناسبة؟", a: "لكل الشركات العقارية: شركات التطوير، الوساطة، إدارة الأملاك، والاستثمار العقارى بأى حجم." },
@@ -27,7 +24,7 @@ const FAQ = () => {
     const filtered = faqs.filter((f) => (cat === "الكل" || f.c === cat) && (q === "" || f.q.includes(q) || f.a.includes(q)));
 
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-12 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">الأسئلة الشائعة</p>
@@ -87,7 +84,7 @@ const FAQ = () => {
                     </Button>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 
