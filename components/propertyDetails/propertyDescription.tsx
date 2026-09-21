@@ -2,7 +2,6 @@
 "use client";
 import { ArrowLeft, Bath, Bed, Building2, Heart, MapPin, Maximize, Scale, Share2 } from "lucide-react";
 import { Property } from "@/types";
-import { StatusBadge } from "@/components/app/browseUi";
 import Gallery from "./Gallery";
 const PropertyDescription = ({ property }: { property: Property }) => {
     return (

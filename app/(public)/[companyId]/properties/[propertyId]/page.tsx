@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, Bath, Bed, Building2, Heart, MapPin, Maximize, Scale, Share2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import axios from "axios";
-
 import { Property } from "@/types";
 import PropertyDescription from "@/components/propertyDetails/propertyDescription";
 import BookingCard from "@/components/propertyDetails/bookingCard";

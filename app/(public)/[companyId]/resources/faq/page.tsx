@@ -1,3 +1,4 @@
+"use client"
 import { useState } from "react";
 import SiteLayout from "@/app/(public)/[companyId]/layout";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ const FAQ = () => {
     const filtered = faqs.filter((f) => (cat === "الكل" || f.c === cat) && (q === "" || f.q.includes(q) || f.a.includes(q)));
 
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-12 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">الأسئلة الشائعة</p>
@@ -82,12 +83,12 @@ const FAQ = () => {
                 <div className="container mx-auto text-center max-w-2xl">
                     <h2 className="text-3xl font-heading font-bold text-white mb-3">لم تجد إجابتك؟</h2>
                     <p className="text-[hsl(40_15%_85%)] mb-6">فريقنا جاهز للرد على استفساراتك.</p>
-                    <Button asChild size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-12 px-8">
+                    <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-12 px-8">
                         <Link href="/contact">تواصل مع الدعم</Link>
                     </Button>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

@@ -48,7 +48,7 @@ const groups = [
 
 const Features = () => {
     return (
-        <SiteLayout>
+        <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">المميزات</p>
@@ -80,12 +80,12 @@ const Features = () => {
                 <div className="container mx-auto text-center">
                     <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">جرّب كل هذا مجاناً 14 يوم</h2>
                     <p className="text-[hsl(40_15%_85%)] mb-6">بدون بطاقة ائتمان، وبتفعيل فورى.</p>
-                    <Button asChild size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-10">
+                    <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-10">
                         <Link href="/signup">ابدأ الآن</Link>
                     </Button>
                 </div>
             </section>
-        </SiteLayout>
+        </>
     );
 };
 

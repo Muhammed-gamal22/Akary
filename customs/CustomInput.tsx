@@ -41,7 +41,8 @@ const CustomInput = (props: React.InputHTMLAttributes<HTMLInputElement> & {
                                 <Calendar
                                     mode="single"
                                     selected={field.value ? new Date(field.value) : undefined}
-                                    onSelect={(date: Date) => field.onChange(date)}
+                                    onSelect={(date) => field.onChange(date)}
+                                    required={false}
                                 />
                             </PopoverContent>
                         </Popover>
