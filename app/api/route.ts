@@ -4,10 +4,12 @@ import { cookies } from "next/headers";
 
 export const revalidate = 3600;
 
-export async function GET(req: NextRequest) {
+async function proxyRequest(
+    req: NextRequest,
+    method: "GET" | "POST"
+) {
     try {
         const cookieStore = await cookies();
-
         const apiToken = cookieStore.get("token")?.value;
 
         const { searchParams } = req.nextUrl;
@@ -31,7 +33,7 @@ export async function GET(req: NextRequest) {
         const queryString = queryParams.toString();
 
         const apiUrl =
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}${url}` +
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}` +
             (queryString ? `?${queryString}` : "");
 
         console.log("API URL:", apiUrl);
@@ -44,30 +46,64 @@ export async function GET(req: NextRequest) {
             headers.Authorization = `Bearer ${apiToken}`;
         }
 
-        const response = await axios.get(apiUrl, {
+        const config = {
             headers,
             timeout: 10000,
-        });
+        };
 
-        return NextResponse.json({
-            success: true,
-            data: response.data,
-            isAuthenticated: !!apiToken,
-        });
+        let response;
+
+        if (method === "GET") {
+            response = await axios.get(apiUrl, config);
+        } else {
+            const body = await req.json();
+
+            response = await axios.post(
+                apiUrl,
+                body,
+                config
+            );
+        }
+
+        return NextResponse.json(
+            {
+                success: true,
+                data: response.data,
+                isAuthenticated: !!apiToken,
+            },
+            {
+                status: response.status,
+            }
+        );
 
     } catch (error: any) {
-        const statusCode = error?.response?.status || 500;
+        console.error("========== PROXY ERROR ==========");
+        console.error("Message:", error?.message);
+        console.error("URL:", error?.config?.url);
+        console.error("Status:", error?.response?.status);
+        console.error("Response:", error?.response?.data);
+        console.error("=================================");
 
-        const errorMessage =
-            error?.response?.data?.message ||
-            "Something went wrong";
+        const statusCode = error?.response?.status || 500;
 
         return NextResponse.json(
             {
                 success: false,
-                message: errorMessage,
+                message:
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    "Something went wrong",
+                error: error?.response?.data,
             },
             { status: statusCode }
         );
     }
+}
+
+export async function GET(req: NextRequest) {
+    return proxyRequest(req, "GET");
+}
+
+export async function POST(req: NextRequest) {
+    return proxyRequest(req, "POST");
 }

@@ -57,17 +57,17 @@ const HomeHeader = () => {
 
             <div className="container mx-auto relative z-10 py-20">
                 <div className="max-w-3xl space-y-6 animate-fade-up">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border gold-border bg-lux-bg-darker/50 backdrop-blur-sm">
+                    {/* <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border gold-border bg-lux-bg-darker/50 backdrop-blur-sm">
                         <Sparkles className="w-4 h-4 text-lux-gold" />
                         <span className="text-xs tracking-widest gold-text font-semibold">أرقى العقارات فى المملكة</span>
-                    </div>
+                    </div> */}
                     <h1 className="text-4xl md:text-6xl text-white font-heading font-bold leading-tight text-balance">
                         {heroTitle} {/* ابحث عن <span className="gold-text">منزل أحلامك</span> بين أفخم العقارات */}
                     </h1>
                     <p className="text-lg text-lux-muted leading-relaxed max-w-2xl">
                         {heroSubtitle} {/* فلل، شقق، بنتهاوس ومشاريع تطويرية فى الرياض وجدة والدمام — مع مستشار عقارى يرافقك خطوة بخطوة. */}
                     </p>
-                    <form onSubmit={submitSearch} className="lux-card rounded-2xl p-4 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto] mt-4">
+                    {/* <form onSubmit={submitSearch} className="lux-card rounded-2xl p-4 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto] mt-4">
                         <div className="flex items-center gap-2 h-12 rounded-xl bg-lux-surface-dark border border-lux-border/35 px-4">
                             <Search className="w-4 h-4 text-lux-muted-dim" />
                             <input
@@ -86,7 +86,7 @@ const HomeHeader = () => {
                         <Button type="submit" className="h-12 px-7 gold-gradient text-lux-text-dark font-semibold hover:opacity-90">
                             ابحث
                         </Button>
-                    </form>
+                    </form> */}
                 </div>
             </div>
         </section>

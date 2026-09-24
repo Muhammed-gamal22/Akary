@@ -84,3 +84,39 @@ export const faqs = [
     { q: "ماذا يحدث بعد التجربة المجانية؟", a: "تختار الباقة المناسبة أو نتوقف بدون خصم أى مبالغ." },
     { q: "هل بياناتى فى أمان؟", a: "نستخدم تشفير من الدرجة الأولى ونسخ احتياطى يومى وسجلات نشاط كاملة." },
 ];
+
+
+export const UserRegisterRules = {
+    name: {
+        required: "الاسم مطلوب",
+        minLength: { value: 2, message: "الاسم يجب أن يكون أكثر من حرفين" },
+        maxLength: { value: 100, message: "الاسم يجب أن يكون أقل من 100 حرف" },
+    },
+
+    email: {
+        required: "البريد الإلكتروني مطلوب",
+        pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "البريد الإلكتروني غير صحيح" },
+    },
+
+    phone: {
+        required: "رقم الهاتف مطلوب",
+        minLength: { value: 9, message: "رقم الهاتف يجب أن يكون أكثر من 9 أرقام" },
+        maxLength: { value: 20, message: "رقم الهاتف يجب أن يكون أقل من 20 رقم" },
+        pattern: { value: /^[0-9+\-\s()]+$/, message: "رقم الهاتف غير صحيح" },
+    },
+
+    password: {
+        required: "كلمة المرور مطلوبة",
+        minLength: { value: 8, message: "كلمة المرور يجب أن تكون أكثر من 8 أحرف" },
+        maxLength: { value: 100, message: "كلمة المرور يجب أن تكون أقل من 100 حرف" },
+    },
+
+    confirm_password: {
+        required: "كلمة المرور مطلوبة",
+        validate: (value: string, { password }: { password: string }) => {
+            if (value !== password) {
+                return "كلمة المرور غير متطابقة";
+            }
+        },
+    },
+};

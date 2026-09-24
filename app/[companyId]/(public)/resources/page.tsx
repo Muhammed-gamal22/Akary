@@ -73,7 +73,6 @@ const Resources = () => {
                     </div>
                 </div>
             </section>
-
             <section className="py-16 bg-[hsl(220_30%_5%)] border-y border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto">
                     <div className="flex items-end justify-between mb-10 flex-wrap gap-4">

@@ -8,7 +8,7 @@ import { CompaniesProvider } from "@/contexts/CompaniesContext";
 import { BrowseProvider } from "@/contexts/BrowseContext";
 import { ReactNode } from "react";
 import Providers from "@/customs/Provider";
-
+import { Toaster } from "sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -37,6 +37,7 @@ export default async function RootLayout({ children }: {
             <BrowseProvider>
               <Providers>
                 {children}
+                <Toaster position="top-right" richColors />
               </Providers>
             </BrowseProvider>
           </CompaniesProvider>

@@ -1,7 +1,7 @@
 "use client";
 
-import { Building2, Menu, X, LogIn, Building } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, X, LogIn } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useParams, usePathname } from "next/navigation";
 import Link from "next/link";
@@ -19,7 +19,6 @@ const SiteNavbar = () => {
     { to: `/${companyId}/contact`, label: "تواصل" },
   ];
 
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { data: websiteSettingsRes } = useQuery({
@@ -28,27 +27,14 @@ const SiteNavbar = () => {
     enabled: !!companyId
   })
   const websiteSettingsName = websiteSettingsRes?.name;
-  const logo = websiteSettingsRes?.websiteSettings?.logo?.url;
-  console.log(logo)
-
-  // useEffect(() => {
-  //   const handler = () => setScrolled(window.scrollY > 30);
-  //   handler();
-  //   window.addEventListener("scroll", handler);
-  //   return () => window.removeEventListener("scroll", handler);
-  // }, []);
-
-  // useEffect(() => setOpen(false), [pathname]);
-
-  // const isHome = pathname === "/";
-  // const transparent = isHome && !scrolled;
+  const logo = websiteSettingsRes?.websiteSettings?.logo?.url
 
   return (
     <header
       className={`fixed bg-lux-bg top-0 inset-x-0 z-50 transition-all duration-500`}
     >
       <div className="container mx-auto flex items-center justify-between h-20">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href={`/${companyId}`} className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
             {logo && <Image src={logo} alt={websiteSettingsName} width={44} height={44} className="w-full rounded-lg h-full object-cover" />}
           </div>
@@ -83,15 +69,16 @@ const SiteNavbar = () => {
 
         <div className="hidden lg:flex items-center gap-3">
           <Link
-            href="/login"
+            href={`/${companyId}/login`}
             className="flex items-center gap-2 text-sm text-lux-muted hover:text-lux-gold transition-colors"
           >
             <LogIn className="w-4 h-4" />
             تسجيل الدخول
           </Link>
-          <Button className="gold-gradient text-lux-text-dark hover:opacity-90 font-semibold">
-            <Link href="/signup">ابدأ تجربتك المجانية</Link>
+          <Button variant="outline" className="gold-border text-[hsl(40_70%_60%)] hover:text-white hover:bg-[hsl(40_70%_55%/0.1)] font-semibold">
+            <Link href={`/${companyId}/signup`}>إنشاء حساب</Link>
           </Button>
+
         </div>
 
         <button

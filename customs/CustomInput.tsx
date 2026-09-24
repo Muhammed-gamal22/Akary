@@ -55,7 +55,7 @@ const CustomInput = (props: React.InputHTMLAttributes<HTMLInputElement> & {
                     render={({ field }) => (
                         <>
                             <Input {...field} {...props}
-                                dir="rtl" className="border border-primary" />
+                                dir="rtl" className="border text-black border-primary" />
 
                         </>
                     )}

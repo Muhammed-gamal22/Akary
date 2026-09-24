@@ -64,3 +64,81 @@ export interface ServiceItems {
     description: string;
     features: { title: string }[];
 }
+
+export interface ContactInfoInterface {
+    address?: string;
+    phone?: string;
+    email?: string;
+    website?: string;
+}
+export interface SocialLinks {
+    facebook?: string;
+    instagram?: string;
+    linkedin?: string;
+    twitter?: string;
+    whatsapp?: string;
+    youtube?: string;
+}
+export interface LeadFormProps {
+    client_name: string,
+    client_phone: string,
+    client_email: string,
+    client_address: string,
+    property_interest: string,
+    notes: string,
+}
+export interface websiteSettingsProps {
+
+    about: {
+        title: string;
+        subtitle: string;
+        description: string;
+    };
+    story: {
+        title: string;
+        subtitle: string;
+        description: string;
+        points: string[];
+    };
+    statistics: {
+        year_of_establishment: string;
+        happy_customer: string;
+        property_for_sale: string;
+        good_property_buy: string;
+    };
+    services: {
+        title: string;
+        description: string;
+        items: ServiceItems[];
+    };
+    values: {
+        title: string;
+        description: string;
+        subtitle: string;
+        items: {
+            _id: string;
+            title: string;
+            description: string;
+            icon: string;
+        }[];
+    };
+}
+export interface TeamInterface {
+    user_name: string;
+    user_email: string;
+    user_role: string;
+    phone: string;
+    user_status: string
+    _id: string
+}
+export interface RegisterInterface {
+    name: string
+    email: string
+    phone: string
+    password: string
+    confirm_password: string
+}
+export interface LoginInterface {
+    email: string
+    password: string
+}
