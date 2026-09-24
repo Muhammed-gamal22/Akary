@@ -1,4 +1,4 @@
-import SiteLayout from "@/app/(public)/[companyId]/layout";
+
 import { Button } from "@/components/ui/button";
 import { Quote, TrendingUp, Users, Building2 } from "lucide-react";
 import Link from "next/link";

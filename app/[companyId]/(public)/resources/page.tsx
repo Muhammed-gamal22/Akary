@@ -1,5 +1,4 @@
 "use client";
-import SiteLayout from "@/app/(public)/[companyId]/layout";
 import { Button } from "@/components/ui/button";
 import { BookOpen, FileText, Video, HelpCircle, ArrowLeft, Calendar } from "lucide-react";
 import Link from "next/link";
