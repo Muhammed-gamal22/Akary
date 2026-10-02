@@ -1,6 +1,8 @@
 import Project from "@/components/projects/Project";
+import EmptyBox from "@/customs/EmptyBox";
 import { ProjectObj } from "@/types";
 import axios from "axios";
+import { Box } from "lucide-react";
 
 const statusColor: Record<string, string> = {
     "قيد الإنشاء": "bg-[hsl(38_92%_50%/0.15)] text-[hsl(38_92%_60%)] border-[hsl(38_92%_50%/0.3)]",
@@ -18,18 +20,21 @@ const ProjectsList = async ({ params }: { params: Promise<{ companyId: string }>
             <section className="pt-32 pb-12 bg-[hsl(220_30%_5%)] border-b border-[hsl(40_30%_25%/0.2)]">
                 <div className="container mx-auto">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">المشاريع</p>
-                    <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-3">مشاريعنا الرائدة</h1>
+                    <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-3"
+                    >مشاريعنا الرائدة
+                    </h1>
                     {/* <p className="text-[hsl(40_10%_65%)]">{projects.length} مشروع تطويري متميز</p> */}
                 </div>
             </section>
 
-            <section className="py-16">
+            {projects.length > 0 ? <section className="py-16">
                 <div className="container mx-auto space-y-8">
                     {projects.map((proj: ProjectObj, idx: number) => (
                         <Project proj={proj} idx={idx} />
                     ))}
                 </div>
-            </section>
+            </section> : <EmptyBox title="لا يوجد مشاريع" icon={<Box size={50} />} />}
+
         </>
     );
 };

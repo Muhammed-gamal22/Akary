@@ -1,7 +1,8 @@
 import { websiteSettingsProps } from '@/types'
 import React from 'react'
 import { Button } from '../ui/button'
-import { Link } from 'lucide-react'
+import Link from 'next/link';
+
 
 const Story = ({ companyId, websiteSettings }: {
     companyId: string;

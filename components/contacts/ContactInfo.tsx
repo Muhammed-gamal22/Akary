@@ -21,10 +21,21 @@ const ContactInfo = ({ location, contactInfo, social_links }: {
 
         <div className="space-y-4">
             {[
-                { icon: MapPin, title: "العنوان", desc: contactInfo?.address, action: null },
-                { icon: Phone, title: "الهاتف", desc: contactInfo?.phone, action: `tel:${contactInfo?.phone}` },
-                { icon: MessageCircle, title: "واتساب", desc: social_links?.whatsapp, action: `https://wa.me/${social_links?.whatsapp?.replace(/\D/g, "")}` },
-                { icon: Mail, title: "البريد الإلكتروني", desc: contactInfo?.email, action: `mailto:${contactInfo?.email}` },
+                { icon: MapPin, title: "العنوان", desc: contactInfo?.address || "لا يوجد", action: null },
+                {
+                    icon: Phone, title: "الهاتف", desc: contactInfo?.phone || "لا يوجد",
+                    action: `tel:${contactInfo?.phone}`
+                },
+                {
+                    icon: MessageCircle, title: "واتساب",
+                    desc: social_links?.whatsapp || "لا يوجد",
+                    action: `https://wa.me/${social_links?.whatsapp?.replace(/\D/g, "")}`
+                },
+                {
+                    icon: Mail, title: "البريد الإلكتروني",
+                    desc: contactInfo?.email || "لا يوجد",
+                    action: `mailto:${contactInfo?.email}`
+                },
                 // { icon: Clock, title: "ساعات العمل", desc: "السبت - الخميس: 9 صباحاً - 9 مساءً", action: null },
             ].map((it, i) => {
                 const Wrapper: any = it.action ? "a" : "div";

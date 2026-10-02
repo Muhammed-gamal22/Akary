@@ -11,6 +11,7 @@ const SiteFooter = async ({
   const resData = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/website-settings/public/${companyId}`)
   const logo = resData?.data?.websiteSettings?.logo?.url;
   const { contact_info } = resData?.data?.websiteSettings;
+  const { name } = resData?.data;
 
   return (
     <footer className="text-lux-muted border-t border-lux-border/20">
@@ -18,6 +19,9 @@ const SiteFooter = async ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="space-y-4  flex items-center justify-start lg:col-span-2">
             <div className="flex justify-start   items-center gap-3">
+              {!logo && <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
+                <Building2 color="black" />
+              </div>}
               {logo && <Image
                 width={40}
                 height={40}
@@ -25,7 +29,7 @@ const SiteFooter = async ({
                 alt="Logo"
                 className="w-10 h-10 rounded-full object-cover" />}
               <div>
-                <h3 className="font-heading font-bold text-xl text-white">عقاري</h3>
+                <h3 className="font-heading font-bold text-xl">{name}</h3>
                 {/* <p className="text-[10px] tracking-[0.2em] uppercase gold-text font-semibold">REAL ESTATE SAAS</p> */}
               </div>
             </div>
@@ -71,15 +75,15 @@ const SiteFooter = async ({
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-lux-gold mt-1 shrink-0" />
-                <span>{contact_info?.address}</span>
+                <span>{contact_info?.address || "لا يوجد"}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-lux-gold" />
-                <span dir="ltr">{contact_info?.phone}</span>
+                <span dir="ltr">{contact_info?.phone || "لا يوجد"}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-lux-gold" />
-                <span>{contact_info?.email}</span>
+                <span>{contact_info?.email || "لا يوجد"}</span>
               </li>
             </ul>
           </div>

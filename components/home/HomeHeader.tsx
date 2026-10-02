@@ -1,15 +1,11 @@
 "use client";
 import React, { useState } from 'react'
 import { useParams, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import heroVilla from "@/assets/hero-villa.jpg";
 import Image from 'next/image';
-import {
-    Search, MapPin, Sparkles,
-} from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
 import { getData } from '@/services/services';
 import CustomLoader from '@/customs/CustomLoader';
+import LogoIcon from "@/assets/hero-villa.jpg"
 const HomeHeader = () => {
     const router = useRouter();
     const { companyId } = useParams()
@@ -49,7 +45,7 @@ const HomeHeader = () => {
         <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-20">
             <Image
                 fill
-                src={heroImage || "/Logo"}
+                src={heroImage || LogoIcon}
                 alt="فيلا فاخرة معروضة للبيع فى الرياض"
                 className="absolute inset-0 w-full h-full object-cover"
             />

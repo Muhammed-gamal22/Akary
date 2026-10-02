@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X, LogIn } from "lucide-react";
+import { Menu, X, LogIn, Building2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useParams, usePathname } from "next/navigation";
@@ -35,9 +35,10 @@ const SiteNavbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between h-20">
         <Link href={`/${companyId}`} className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
-            {logo && <Image src={logo} alt={websiteSettingsName} width={44} height={44} className="w-full rounded-lg h-full object-cover" />}
-          </div>
+          {logo && <Image src={logo} alt={websiteSettingsName} width={44} height={44} className="w-full rounded-lg h-full object-cover" />}
+          {!logo && <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
+            <Building2 />
+          </div>}
           <div>
             <h1 className="font-heading font-bold text-xl text-lux-text">{websiteSettingsName}</h1>
             {/* <p className="text-[10px] tracking-[0.2em] uppercase gold-text font-semibold">REAL ESTATE SAAS</p> */}

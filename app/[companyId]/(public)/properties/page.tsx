@@ -1,11 +1,12 @@
 "use client";
 import PropertyData from "@/components/home/Property";
 import { Button } from "@/components/ui/button";
+import EmptyBox from "@/customs/EmptyBox";
 import { getData } from "@/services/services";
 import { Property } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { SlidersHorizontal } from "lucide-react";
+import { Box, SlidersHorizontal } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 const cities = ["جميع المدن", "الرياض", "جدة", "الدمام"];
@@ -91,10 +92,7 @@ const PropertiesList = () => {
             <section className="py-12">
                 <div className="container mx-auto">
                     {properties.length === 0 ? (
-                        <div className="text-center py-20">
-                            <SlidersHorizontal className="w-12 h-12 mx-auto text-[hsl(40_30%_30%)] mb-4" />
-                            <p className="text-[hsl(40_10%_65%)]">لا توجد نتائج مطابقة لبحثك</p>
-                        </div>
+                        <EmptyBox title="لا توجد عقارات" icon={<Box className="w-12 h-12 text-muted-foreground/50" />} />
                     ) : (
                         <div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -127,7 +125,7 @@ const PropertiesList = () => {
                         </div>
                     )}
                 </div>
-            </section>
+            </section >
         </>
     );
 };
