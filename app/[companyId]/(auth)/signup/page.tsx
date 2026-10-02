@@ -14,17 +14,17 @@ const Register = async ({ params }: { params: { companyId: string } }) => {
     return (
         <div className="min-h-screen bg-[hsl(220_30%_7%)] text-[hsl(40_30%_95%)] font-body flex items-center justify-center p-6">
             <div className="w-full max-w-md">
-                <Link href="/" className="flex items-center gap-3 mb-8 justify-center">
-                    <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
+                <Link href={`/${companyId}`} className="flex items-center gap-3 mb-8 justify-center">
+                    {!logo.url ? <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
+                        <Building2 color="black" />
+                    </div> : <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
                         <Image src={logo?.url} alt={name} width={44} height={44} className="w-full h-full rounded-lg object-cover" />
-                    </div>
+                    </div>}
                     <div>
                         <h1 className="font-heading font-bold text-xl">{name}</h1>
                     </div>
                 </Link>
-
                 <RegisterForm />
-
                 <Link href={`/${companyId}`}
                     className="mt-6 flex 
                     items-center gap-1 
