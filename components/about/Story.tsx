@@ -15,7 +15,8 @@ const Story = ({ companyId, websiteSettings }: {
         description: storyDescription, subtitle: storySubtitle } = story
     return (
         < section className="py-20" >
-            <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div className="w-[90%] 
+            mx-auto grid lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-5">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold">قصتنا</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-bold text-white">{storyTitle}</h2>
@@ -37,8 +38,8 @@ const Story = ({ companyId, websiteSettings }: {
                         { v: `+ ${happy_customer}`, l: "عميل سعيد" },
                     ].map((s, i) => (
                         <div key={i} className="rounded-2xl p-6 text-center">
-                            <p className="text-4xl font-heading font-bold gold-text">{s.v}</p>
-                            <p className="text-sm text-[hsl(40_10%_65%)] mt-2">{s.l}</p>
+                            <p className="text-xl md:text-4xl font-heading font-bold gold-text">{s.v}</p>
+                            <p className="text-xs md:text-sm text-[hsl(40_10%_65%)] mt-2">{s.l}</p>
                         </div>
                     ))}
                 </div>

@@ -33,7 +33,7 @@ const SiteNavbar = () => {
     <header
       className={`fixed bg-lux-bg top-0 inset-x-0 z-50 transition-all duration-500`}
     >
-      <div className="container mx-auto flex items-center justify-between h-20">
+      <div className="w-[90%] mx-auto flex items-center justify-between h-20">
         <Link href={`/${companyId}`} className="flex items-center gap-3">
           {logo && <Image src={logo} alt={websiteSettingsName} width={44} height={44} className="w-full rounded-lg h-full object-cover" />}
           {!logo && <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
@@ -84,7 +84,7 @@ const SiteNavbar = () => {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden w-10 h-10 rounded-lg border gold-border text-lux-text flex items-center justify-center"
+          className="lg:hidden cursor-pointer w-10 h-10 rounded-lg border gold-border text-lux-text flex items-center justify-center"
           aria-label="القائمة"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -109,7 +109,7 @@ const SiteNavbar = () => {
                 {it.label}
               </Link>
             ))}
-            <Button className="gold-gradient text-lux-text-dark mt-2 font-semibold">
+            <Button className="gold-gradient mx-auto text-lux-text-dark mt-2 font-semibold">
               <Link href="/signup">ابدأ تجربتك المجانية</Link>
             </Button>
           </div>

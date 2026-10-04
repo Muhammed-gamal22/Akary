@@ -9,49 +9,24 @@ const PropertyDescription = ({ property }: { property: Property }) => {
             <div className="lux-card rounded-2xl overflow-hidden">
                 <div className="relative h-[380px]">
                     <Gallery photos={property?.property_photos} />
-                    {/* <img src={property?.property_photos?.[0].url} alt={`${property?.property_name} - ${property?.property_name}`} className="w-full h-full object-cover" /> */}
-                    {/* <div className="absolute top-5 right-5 flex gap-2"><StatusBadge status={property?.property_status} /></div> */}
-                    {/* <div className="absolute top-5 left-5 flex gap-2">
-                        <button
-                            // onClick={() => toggleFavorite(p.id)}
-                            // className={`w-10 h-10 rounded-full backdrop-blur-md border flex items-center justify-center ${fav ? "bg-red-500/25 border-red-500/50 text-red-300" : "bg-[hsl(220_30%_8%/0.6)] border-[hsl(40_30%_25%/0.4)] text-[hsl(40_20%_85%)]"}`}
-                            aria-label="مفضلة"
-                        >
-                            <Heart className={`w-4 h-4`} />
-                        </button>
-                        <button
-                            // onClick={() => toggleCompare(p.id)}
-                            // className={`w-10 h-10 rounded-full backdrop-blur-md border flex items-center justify-center ${cmp ? "gold-gradient border-transparent text-[hsl(220_30%_10%)]" : "bg-[hsl(220_30%_8%/0.6)] border-[hsl(40_30%_25%/0.4)] text-[hsl(40_20%_85%)]"}`}
-                            aria-label="مقارنة"
-                        >
-                            <Scale className="w-4 h-4" />
-                        </button>
-                        <button
-                            onClick={() => {
-                                // navigator.clipboard?.writeText(window.location.href);
-                            }}
-                            className="w-10 h-10 rounded-full bg-[hsl(220_30%_8%/0.6)] backdrop-blur-md border border-[hsl(40_30%_25%/0.4)] text-[hsl(40_20%_85%)] flex items-center justify-center"
-                            aria-label="مشاركة"
-                        >
-                            <Share2 className="w-4 h-4" />
-                        </button>
-                    </div> */}
                 </div>
-                {/* <div className="grid grid-cols-4 gap-2 p-2">
-                    {[0, 1, 2, 3].map((i) => (
-                        <div key={i} className="h-20 rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition">
-                            <img src={property?.property_photos?.[i]?.url} alt={`${property?.property_name} - ${property?.property_name}`} loading="lazy" className="w-full h-full object-cover" />
-                        </div>
-                    ))}
-                </div> */}
             </div>
             <div className="lux-card rounded-2xl p-6">
                 <h3 className="font-heading font-bold text-lg mb-5 text-[hsl(40_30%_95%)]">المواصفات</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                        { icon: Maximize, label: "المساحة", value: `${property?.property_space} م²` },
-                        { icon: Bed, label: "غرف النوم", value: property?.property_beds || "—" },
-                        { icon: Bath, label: "الحمامات", value: property?.property_baths || "—" },
+                        {
+                            icon: Maximize, label: "المساحة",
+                            value: `${property?.property_space} م²`
+                        },
+                        {
+                            icon: Bed, label: "غرف النوم",
+                            value: property?.property_beds || "—"
+                        },
+                        {
+                            icon: Bath, label: "الحمامات",
+                            value: property?.property_baths || "—"
+                        },
                         { icon: Building2, label: "النوع", value: property?.property_type },
                     ].map((s) => (
                         <div key={s.label} className="rounded-xl bg-[hsl(220_25%_10%)] border border-[hsl(40_30%_25%/0.25)] p-4">

@@ -38,11 +38,8 @@ const HomeHeader = () => {
     const heroTitle = websiteSettingsRes?.websiteSettings?.hero?.title;
     const heroSubtitle = websiteSettingsRes?.websiteSettings?.hero?.subtitle;
     const heroImage = websiteSettingsRes?.websiteSettings?.hero?.background_image?.url
-
-    const selectCls =
-        "h-12 rounded-xl bg-lux-surface-dark border border-lux-border/35 px-4 text-sm text-lux-text outline-none focus:border-lux-gold/60";
     return (
-        <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-20">
+        <section className="relative max-h-[92vh] md:min-h-[92vh] flex items-center overflow-hidden pt-20">
             <Image
                 fill
                 src={heroImage || LogoIcon}
@@ -51,7 +48,7 @@ const HomeHeader = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-l from-lux-bg-darker/95 via-lux-bg-darker/80 to-lux-bg-darker/55" />
 
-            <div className="container mx-auto relative z-10 py-20">
+            <div className="w-[90%] mx-auto relative z-10 py-20">
                 <div className="max-w-3xl space-y-6 animate-fade-up">
                     {/* <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border gold-border bg-lux-bg-darker/50 backdrop-blur-sm">
                         <Sparkles className="w-4 h-4 text-lux-gold" />

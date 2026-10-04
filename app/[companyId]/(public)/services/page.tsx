@@ -65,7 +65,7 @@ const Services = async ({ params }: { params: { companyId: string } }) => {
     return (
         <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
-                <div className="container mx-auto text-center max-w-3xl">
+                <div className="w-[90%] mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">خدماتنا</p>
                     <h1 className="text-5xl md:text-6xl font-heading font-bold text-white mb-5">
                         {title}
@@ -77,7 +77,7 @@ const Services = async ({ params }: { params: { companyId: string } }) => {
             </section>
 
             <section className="py-20">
-                <div className="container mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="w-[90%] mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.items.map((s: ServiceItems) => (
                         <div key={s.title} className="lux-card rounded-2xl p-7 hover:luxury-shadow transition-all">
                             <div className="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center mb-5">
@@ -99,7 +99,7 @@ const Services = async ({ params }: { params: { companyId: string } }) => {
             </section>
 
             <section className="py-20 bg-[hsl(220_30%_5%)] border-y border-[hsl(40_30%_25%/0.2)]">
-                <div className="container mx-auto">
+                <div className="w-[90%] mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">كيف نعمل</p>
                         <h2 className="text-3xl md:text-4xl font-heading font-bold text-white">أربع خطوات حتى المفتاح فى يدك</h2>
@@ -117,22 +117,26 @@ const Services = async ({ params }: { params: { companyId: string } }) => {
             </section>
 
             <section className="py-20 text-center">
-                <div className="container mx-auto max-w-2xl">
+                <div className="w-[90%] mx-auto max-w-2xl">
                     <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">محتاج مشورة قبل ما تقرر؟</h2>
                     <p className="text-[hsl(40_15%_85%)] mb-6">مستشارينا جاهزين يسمعوك ويقترحوا الأنسب لميزانيتك.</p>
                     <div className="flex flex-wrap gap-3 justify-center">
-                        <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-10">
-                            <Link className="flex flex-col items-center gap-1" href={'contact'}>
+
+                        <Link className="flex flex-col items-center gap-1" href={'contact'}>
+                            <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] cursor-pointer font-semibold h-14 px-10">
                                 <Phone className="w-4 h-4 ml-2" />
                                 تواصل معنا
-                            </Link>
-                        </Button>
-                        <Button size="lg" variant="outline" className="h-14 px-10 gold-border text-[hsl(40_20%_88%)] bg-transparent">
-                            <Link href={'properties'}>تصفح العقارات</Link>
-                        </Button>
+                            </Button>
+                        </Link>
+                        <Link href={'properties'}>
+                            <Button size="lg" variant="outline" className="h-14 cursor-pointer px-10 gold-border text-[hsl(40_20%_88%)] bg-transparent">
+                                تصفح العقارات
+                            </Button>
+                        </Link>
+
                     </div>
                 </div>
-            </section>
+            </section >
         </>
     );
 };

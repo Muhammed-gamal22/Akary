@@ -45,16 +45,17 @@ const Resources = () => {
     return (
         <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
-                <div className="container mx-auto text-center max-w-3xl">
+                <div className="w-[90%] 
+                mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">الموارد والمدونة</p>
-                    <h1 className="text-5xl md:text-6xl font-heading font-bold text-white mb-5">
+                    <h1 className="text-xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-5">
                         كل ما تحتاجه <span className="gold-text">لتنمية</span> شركتك
                     </h1>
                     <p className="text-lg text-[hsl(40_15%_85%)]">مقالات، أدلة، وفيديوهات لمساعدتك على تحقيق أقصى استفادة من عقارى.</p>
                 </div>
             </section>
             <section className="py-16">
-                <div className="container mx-auto">
+                <div className="w-[90%] mx-auto">
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {resources.map((r, i) => {
                             const Wrap: any = r.to ? Link : "div";
@@ -73,7 +74,7 @@ const Resources = () => {
                 </div>
             </section>
             <section className="py-16 bg-[hsl(220_30%_5%)] border-y border-[hsl(40_30%_25%/0.2)]">
-                <div className="container mx-auto">
+                <div className="w-[90%] mx-auto">
                     <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
                         <div>
                             <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-2">المدونة</p>
@@ -100,7 +101,7 @@ const Resources = () => {
                 </div>
             </section>
             <section className="py-20">
-                <div className="container mx-auto">
+                <div className="w-[90%] mx-auto">
                     <div className="lux-card rounded-3xl p-10 md:p-14 text-center max-w-3xl mx-auto luxury-shadow relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 gold-gradient opacity-10 blur-3xl rounded-full" />
                         <div className="relative">

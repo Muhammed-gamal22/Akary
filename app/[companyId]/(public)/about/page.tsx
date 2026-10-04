@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Target, Heart, Compass, Award, Users, ShieldCheck } from "lucide-react";
+import { Heart, Compass, Award, ShieldCheck } from "lucide-react";
 import axios from "axios";
 import Story from "@/components/about/Story";
 import OurMission from "@/components/about/our-mission";
 import OurValues from "@/components/about/our-values";
-import Team from "@/components/about/Teams";
-import { TeamInterface } from "@/types";
 import Teams from "@/components/about/Teams";
 
 const values = [
@@ -34,9 +32,10 @@ const About = async ({ params }: { params: { companyId: string } }) => {
     return (
         <>
             <section className="pt-32 pb-16 border-b border-[hsl(40_30%_25%/0.2)]">
-                <div className="container mx-auto text-center max-w-3xl">
+                <div className="w-[90%]
+                mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">من نحن</p>
-                    <h1 className="text-5xl md:text-6xl font-heading font-bold text-lux-text mb-5">
+                    <h1 className="text-2xl md:text-6xl font-heading font-bold text-lux-text mb-5">
                         {title}
                     </h1>
                     <p className="text-lg text-[hsl(40_15%_85%)] leading-relaxed">
@@ -53,11 +52,14 @@ const About = async ({ params }: { params: { companyId: string } }) => {
                 <div className="container mx-auto max-w-2xl">
                     <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">جاهز تشوف عقارك؟</h2>
                     <p className="text-[hsl(40_15%_85%)] mb-6">احجز معاينة مجانية مع أحد مستشارينا فى الوقت اللى يناسبك.</p>
-                    <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-10">
-                        <Link href="/contact">احجز معاينة مجانية</Link>
-                    </Button>
+
+                    <Link href="/contact">
+                        <Button size="lg" className="gold-gradient cursor-pointer text-[hsl(220_30%_10%)] font-semibold h-10 md:h-14 px-10">
+                            احجز معاينة مجانية
+                        </Button>
+                    </Link>
                 </div>
-            </section>
+            </section >
         </>
     );
 };

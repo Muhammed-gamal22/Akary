@@ -13,7 +13,7 @@ const Properties = async ({ companyId }: { companyId: string }) => {
     const propertiesData = propertiesRes.data.properties.slice(0, 3)
     return (
         <section className="py-20">
-            <div className="container mx-auto">
+            <div className="w-[90%] mx-auto">
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                     <div>
                         <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">عقارات مميزة</p>

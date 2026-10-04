@@ -29,7 +29,7 @@ const BrowsePropertyDetail = async ({ params }: {
                 <ArrowLeft className="w-3.5 h-3.5" /> رجوع لكل العقارات
             </Link>
 
-            <div className="grid py-2 mx-auto container gap-6 lg:grid-cols-3">
+            <div className="grid py-2 mx-auto w-[90%] gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <PropertyDescription property={property} />
                 <BookingCard />
                 {/*  */}

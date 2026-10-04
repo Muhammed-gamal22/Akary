@@ -15,7 +15,7 @@ const SiteFooter = async ({
 
   return (
     <footer className="text-lux-muted border-t border-lux-border/20">
-      <div className="container mx-auto py-16">
+      <div className="w-[90%] mx-auto py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="space-y-4  flex items-center justify-start lg:col-span-2">
             <div className="flex justify-start   items-center gap-3">
