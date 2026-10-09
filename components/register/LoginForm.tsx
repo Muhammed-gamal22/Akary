@@ -35,7 +35,7 @@ const LoginForm = ({ companyId }: { companyId: string }) => {
                         /^\/([^/]+)\/properties\//,
                         "/$1/app/properties/"
                     );
-                    router.replace(newPathname || "/");
+                    window.location.href = newPathname || "/"
                 } else {
                     const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
                     window.location.href = callbackUrl || `/${companyId}/app/home`;
