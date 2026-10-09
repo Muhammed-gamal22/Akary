@@ -3,7 +3,11 @@ import CustomInput from '@/customs/CustomInput'
 import { CreditCard } from 'lucide-react'
 import Link from 'next/link'
 import { FormProvider, useForm } from "react-hook-form"
+import { useParams, usePathname } from 'next/navigation'
 const BookingCard = () => {
+    const { companyId } = useParams<{ companyId: string }>()
+    const pathName = usePathname()
+    const returnUrl = `${pathName}`;
     const methods = useForm({
         defaultValues: {
             name: "",
@@ -74,7 +78,7 @@ const BookingCard = () => {
                     </form>
                 </FormProvider>
                 <Link
-                    href={`/app/checkout`}
+                    href={`/${companyId}/login?callbackUrl=${encodeURIComponent(returnUrl)}`}
                     className="mt-3 w-full h-12 rounded-xl border border-[hsl(40_65%_55%/0.5)] text-[hsl(40_70%_60%)] font-semibold flex items-center justify-center gap-2 hover:bg-[hsl(40_65%_55%/0.08)]"
                 >
                     <CreditCard className="w-4 h-4" /> احجز الآن بعربون

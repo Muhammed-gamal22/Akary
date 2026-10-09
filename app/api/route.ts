@@ -65,7 +65,7 @@ async function proxyRequest(
             );
         }
 
-        return NextResponse.json(
+        const nextResponse = NextResponse.json(
             {
                 success: true,
                 data: response.data,
@@ -75,16 +75,24 @@ async function proxyRequest(
                 status: response.status,
             }
         );
+        const isLoginRequest =
+            method === "POST" &&
+            /^customers\/[^/]+\/login$/.test(url);
+        if (isLoginRequest && response.data?.token) {
+            nextResponse.cookies.set("token", response.data.token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                path: "/",
+                maxAge: 60 * 60 * 24 * 7,
+            });
+        }
+
+        return nextResponse;
 
     } catch (error: any) {
-        console.error("========== PROXY ERROR ==========");
-        console.error("Message:", error?.message);
-        console.error("URL:", error?.config?.url);
-        console.error("Status:", error?.response?.status);
-        console.error("Response:", error?.response?.data);
-        console.error("=================================");
-
-        const statusCode = error?.response?.status || 500;
+        const statusCode =
+            error?.response?.status || 500;
 
         return NextResponse.json(
             {
@@ -95,7 +103,9 @@ async function proxyRequest(
                     "Something went wrong",
                 error: error?.response?.data,
             },
-            { status: statusCode }
+            {
+                status: statusCode,
+            }
         );
     }
 }

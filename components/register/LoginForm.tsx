@@ -8,10 +8,12 @@ import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import axios from "axios";
 import { toast } from 'sonner';
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 const LoginForm = ({ companyId }: { companyId: string }) => {
     const [loading, setLoading] = useState(false);
     const router = useRouter()
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams.get("callbackUrl");
     const methods = useForm<LoginInterface>({
         mode: "onChange",
         defaultValues: {
@@ -28,7 +30,17 @@ const LoginForm = ({ companyId }: { companyId: string }) => {
             );
             if (res.status === 200) {
                 toast.success("تم تسجيل الدخول بنجاح")
-                setLoading(false)
+                if (callbackUrl?.includes("properties")) {
+                    const newPathname = callbackUrl?.replace(
+                        /^\/([^/]+)\/properties\//,
+                        "/$1/app/properties/"
+                    );
+                    router.replace(newPathname || "/");
+                } else {
+                    const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
+                    window.location.href = callbackUrl || `/${companyId}/app/home`;
+                }
+
             } else {
                 toast.error(res.data.message)
                 setLoading(false)
@@ -57,6 +69,7 @@ const LoginForm = ({ companyId }: { companyId: string }) => {
 
                     <CustomInput
                         placeholder='كلمة المرور'
+                        type="password"
                         rules={{
                             required: "كلمة المرور مطلوبة",
                             minLength: {

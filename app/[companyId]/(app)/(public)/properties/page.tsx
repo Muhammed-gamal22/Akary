@@ -43,7 +43,10 @@ const PropertiesList = () => {
             <section className="py-12">
                 <div className="container mx-auto">
                     {properties.length === 0 ? (
-                        <EmptyBox title="لا توجد عقارات" icon={<Box className="w-12 h-12 text-muted-foreground/50" />} />
+                        <EmptyBox title="لا توجد عقارات"
+                            icon={<Box
+                                className="w-12 h-12 text-muted-foreground/50"
+                            />} />
                     ) : (
                         <div className="w-[90%] mx-auto">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

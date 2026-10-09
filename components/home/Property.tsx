@@ -3,11 +3,11 @@ import { Property } from '@/types'
 import { Bath, Bed, MapPin, Maximize } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
 
-const PropertyData = ({ property }: { property: Property }) => {
+const PropertyData = ({ property, auth }: { property: Property, auth?: boolean }) => {
+    const link = auth ? `/${property.company_id}/app/properties/${property._id}` : `/${property.company_id}/properties/${property._id}`;
     return (
-        <Link key={property._id} href={`/${property.company_id}/properties/${property._id}`} className="group  rounded-2xl overflow-hidden hover:luxury-shadow transition-all duration-500">
+        <Link key={property._id} href={link} className="group  rounded-2xl overflow-hidden hover:luxury-shadow transition-all duration-500">
             <div className="relative h-56 overflow-hidden">
                 <Image
                     src={property.property_photos[0].url}

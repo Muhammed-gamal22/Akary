@@ -3,6 +3,9 @@ import { ReactNode } from "react";
 import SiteNavbar from "@/components/site/SiteNavbar";
 import SiteFooter from "@/components/site/SiteFooter";
 import WhatsAppFloat from "@/components/site/WhatsAppFloat";
+import { cookies } from "next/headers";
+import AuthHeader from "@/customs/AuthHeader";
+import AuthFooter from "@/customs/AuthFooter";
 
 type Props = {
     children: ReactNode;
@@ -73,16 +76,17 @@ const SiteLayout = async ({
     children,
     params,
 }: Props) => {
-
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
     const { companyId } = await params
 
     return (
         <div className="min-h-screen wrapper font-body">
-            <SiteNavbar />
-            <main>
+            {token ? <AuthHeader companyId={companyId as string} /> : <SiteNavbar />}
+            <main className={`${token ? "w-[90%] mx-auto mt-12" : ""}`}>
                 {children}
             </main>
-            <SiteFooter companyId={companyId} />
+            {token ? <AuthFooter /> : <SiteFooter companyId={companyId as string} />}
             <WhatsAppFloat />
         </div>
     );
