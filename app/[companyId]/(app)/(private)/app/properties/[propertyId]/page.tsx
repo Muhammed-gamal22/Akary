@@ -5,7 +5,6 @@ import { Property } from "@/types";
 import PropertyDescription from "@/components/propertyDetails/propertyDescription";
 import BookingCard from "@/components/propertyDetails/bookingCard";
 import { cookies } from "next/headers";
-const features = ["مصعد خاص", "موقف سيارات", "أمن وحراسة 24/7", "مسبح", "نادى رياضى", "حديقة خاصة", "تشطيب فاخر", "نظام منزل ذكى"];
 
 const BrowsePropertyDetail = async ({ params }: {
     params: Promise<{ companyId: string, propertyId: string }>;

@@ -7,7 +7,7 @@ import { useParams, usePathname, useRouter } from 'next/navigation'
 import axios, { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { useState } from 'react';
-const BookingCard = ({ id, token }: { id: string, token?: string }) => {
+const BookingCard = ({ id, token }: { id?: string, token?: string }) => {
     const { companyId } = useParams<{ companyId: string }>()
     const pathName = usePathname()
     const router = useRouter()
