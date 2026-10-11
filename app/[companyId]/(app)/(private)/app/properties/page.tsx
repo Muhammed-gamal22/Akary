@@ -31,9 +31,7 @@ const BrowseProperties = () => {
     })
     const totalPages = resData?.pages || 0;
     const properties = resData?.properties || [];
-    const inputCls =
-        "w-full h-11 rounded-xl bg-[hsl(220_25%_10%)] border border-[hsl(40_30%_25%/0.3)] px-4 text-sm text-[hsl(40_30%_95%)] placeholder:text-[hsl(40_10%_50%)] outline-none focus:border-[hsl(40_65%_55%/0.6)]";
-
+    console.log(properties)
     return (
 
         <div className="container mx-auto">

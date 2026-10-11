@@ -33,7 +33,7 @@ const Booking = ({
                         rounded-full border ${tones[reservation.reservationStatus]}`}>
                         {reservation.reservationStatus === "confirmed" ?
                             <CheckCircle2 className="size-3.5" /> : <Clock3 className="size-3.5" />}
-                        {reservation.reservationStatus}</span></div>
+                        {reservation.reservationStatus === "confirmed" ? "مؤكد" : reservation.reservationStatus === "pending" ? "قيد الانتظار" : "ملغى"}</span></div>
                 <h3 className="text-lg font-heading font-bold mb-2">
                     <Link href={`/app/properties/${reservation.property._id}`}>
                         {reservation.property.property_name}</Link></h3>
@@ -42,12 +42,19 @@ const Booking = ({
                     {reservation.property.property_location}</p>
                 <div className="grid sm:grid-cols-3 gap-4 my-5 text-sm">
                     <div><p className="text-reservation-muted text-xs mb-1">تاريخ الحجز</p>
-                        {reservation.completedAt}</div>
+                        {new Date(reservation.completedAt as string).toLocaleString("ar-Eg", {
+                            month: "long",
+                            day: "numeric",
+                            year: "numeric",
+                            hour: "numeric",
+                            minute: "numeric",
+                            hour12: true
+                        })}</div>
                     <div><p className="text-reservation-muted text-xs mb-1">قيمة العقار</p>
-                        {reservation.property.property_price} </div>
+                        {reservation.property.property_price.toLocaleString("en-US", { minimumFractionDigits: 0 })} </div>
                     <div>
                         <p className="text-reservation-muted text-xs mb-1">عربون الحجز</p>
-                        <span className="text-reservation-gold font-semibold">{reservation.depositAmount}</span></div></div>
+                        <span className="text-reservation-gold font-semibold">{reservation.depositAmount.toLocaleString("en-US", { minimumFractionDigits: 0 })}</span></div></div>
                 {/* <div className="flex flex-wrap items-center justify-between gap-3 border-t border-reservation-border/50 pt-4"> */}
                 {/* <span className="text-xs text-reservation-muted flex items-center gap-2"> */}
                 {/* <CreditCard className="size-4" />{reservation.paymentMethod}</span><Button variant="luxuryOutline" onClick={() => setSelected(reservation)}>تفاصيل الحجز <ArrowLeft /></Button></div> */}
