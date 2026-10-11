@@ -3,9 +3,13 @@
 import { ArrowLeft, Bath, Bed, Building2, Heart, MapPin, Maximize, Scale, Share2 } from "lucide-react";
 import { Property } from "@/types";
 import Gallery from "./Gallery";
+import Link from "next/link";
 const PropertyDescription = ({ property }: { property: Property }) => {
     return (
-        <div className="lg:col-span-2   mt-20 space-y-6">
+        <div className="lg:col-span-2 space-y-6">
+            <Link href="/app/properties" className="inline-flex items-center gap-1 text-xs text-[hsl(40_70%_60%)] hover:underline">
+                <ArrowLeft className="w-3.5 h-3.5" /> رجوع لكل العقارات
+            </Link>
             <div className="lux-card rounded-2xl overflow-hidden">
                 <div className="relative h-[380px]">
                     <Gallery photos={property?.property_photos} />

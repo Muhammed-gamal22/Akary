@@ -142,3 +142,46 @@ export interface LoginInterface {
     email: string
     password: string
 }
+
+
+export interface ReservationCustomer {
+    _id: string;
+    company_id: string;
+    name: string;
+    email: string;
+    phone: string;
+    [key: string]: unknown;
+}
+
+export interface ReservationProperty {
+    _id: string;
+    company_id: string;
+    property_name: string;
+    property_type: string;
+    property_status: string;
+    [key: string]: unknown;
+}
+
+export type PaymentStatus = "pending" | "paid" | "failed";
+
+export type ReservationStatus =
+    | "pending"
+    | "confirmed"
+    | "cancelled";
+
+export interface Reservation {
+    _id: string;
+    company_id: string;
+    customer: ReservationCustomer;
+    property: ReservationProperty;
+    depositAmount: number;
+    currency: string;
+    paymentStatus: PaymentStatus;
+    reservationStatus: ReservationStatus;
+    stripeSessionId: string | null;
+    stripePaymentIntentId: string | null;
+    completedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    __v?: number;
+}

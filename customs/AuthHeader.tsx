@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from 'next/navigation';
-import { Book, Building2, FolderKanban, Heart, Home, Info, LayoutGrid, LogOut, Phone, Scale } from 'lucide-react';
+import { Book, Building2, CalendarCheck2, FolderKanban, Heart, Home, Info, LayoutGrid, LogOut, Phone, Scale } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -21,9 +21,9 @@ const AuthHeader = ({ companyId }: { companyId: string }) => {
     const navItems = [
         { to: `/${companyId}/app/home`, label: "الرئيسية", icon: Home, end: true },
         { to: `/${companyId}/app/properties`, label: "العقارات", icon: Building2 },
-        { to: `/${companyId}/app/reservations`, label: "الحجوزات", icon: Book },
         { to: `/${companyId}/app/projects`, label: "المشاريع", icon: FolderKanban },
         { to: `/${companyId}/app/units`, label: "الوحدات المتاحة", icon: LayoutGrid },
+        { to: `/${companyId}/app/bookings`, label: "حجوزاتي", icon: CalendarCheck2 },
         { to: `/${companyId}/app/favorites`, label: "المفضلة والمقارنة", icon: Heart },
         { to: `/${companyId}/app/contact`, label: "طلب معاينة", icon: Phone },
         { to: `/${companyId}/app/about`, label: "من نحن", icon: Info },

@@ -6,7 +6,6 @@ import WhatsAppFloat from "@/components/site/WhatsAppFloat";
 import { cookies } from "next/headers";
 import AuthHeader from "@/customs/AuthHeader";
 import AuthFooter from "@/customs/AuthFooter";
-
 type Props = {
     children: ReactNode;
     params: Promise<{
@@ -88,7 +87,7 @@ const SiteLayout = async ({
             </main>
             {token ? <AuthFooter /> : <SiteFooter companyId={companyId as string} />}
             <WhatsAppFloat />
-        </div>
+        </div >
     );
 };
 

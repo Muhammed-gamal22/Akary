@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import axios from "axios";
 import { toast } from 'sonner';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 const LoginForm = ({ companyId }: { companyId: string }) => {
     const [loading, setLoading] = useState(false);
     const router = useRouter()
