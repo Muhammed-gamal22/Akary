@@ -173,7 +173,7 @@ export interface Reservation {
     _id: string;
     company_id: string;
     customer: ReservationCustomer;
-    property: ReservationProperty;
+    property: Property;
     depositAmount: number;
     currency: string;
     paymentStatus: PaymentStatus;

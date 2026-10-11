@@ -29,16 +29,7 @@ const BrowseShell = ({ children, eyebrow, title, subtitle, stats, hero }: Props)
     const { favorites, compare } = useBrowse();
     const router = useRouter();
     const pathname = usePathname();
-    const navItems = [
-        { to: `/${companyId}/app/home`, label: "الرئيسية", icon: Home, end: true },
-        { to: `/${companyId}/app/properties`, label: "العقارات", icon: Building2 },
-        { to: `/${companyId}/app/reservations`, label: "الحجوزات", icon: Book },
-        { to: `/${companyId}/app/projects`, label: "المشاريع", icon: FolderKanban },
-        { to: `/${companyId}/app/units`, label: "الوحدات المتاحة", icon: LayoutGrid },
-        { to: `/${companyId}/app/favorites`, label: "المفضلة والمقارنة", icon: Heart },
-        { to: `/${companyId}/app/contact`, label: "طلب معاينة", icon: Phone },
-        { to: `/${companyId}/app/about`, label: "من نحن", icon: Info },
-    ];
+   
     const company = getCompany("6abaf61e331ef806f7f3e605");
 
     return (
