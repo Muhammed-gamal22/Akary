@@ -20,7 +20,7 @@ const BrowsePropertyDetail = async ({ params }: {
         <>
             <div className="grid  py-2 mx-auto w-[90%] gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <PropertyDescription property={property} />
-                <BookingCard id={property._id} token={apiToken} />
+                <BookingCard property={property} token={apiToken} />
             </div>
         </>
     );

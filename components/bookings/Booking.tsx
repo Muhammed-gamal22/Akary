@@ -13,7 +13,6 @@ const Booking = ({
 }: {
     reservation: Reservation
 }) => {
-    console.log(reservation)
     return (
         <article key={reservation._id}
             className="grid text-white md:grid-cols-[220px_1fr] overflow-hidden rounded-lg bg-reservation-surface border border-reservation-border/60">

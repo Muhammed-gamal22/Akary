@@ -6,6 +6,7 @@ import Link from 'next/link'
 
 const PropertyData = ({ property, auth }: { property: Property, auth?: boolean }) => {
     const link = auth ? `/${property.company_id}/app/properties/${property._id}` : `/${property.company_id}/properties/${property._id}`;
+    const propertyStatusCLassName = property.property_status === "متاح" ? "gold-gradient text-[hsl(220_30%_10%)]" : "bg-green-500 text-white"
     return (
         <Link key={property._id} href={link} className="group  rounded-2xl overflow-hidden hover:luxury-shadow transition-all duration-500">
             <div className="relative h-56 overflow-hidden">
@@ -16,7 +17,8 @@ const PropertyData = ({ property, auth }: { property: Property, auth?: boolean }
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <span className="absolute top-4 right-4 px-3 py-1 rounded-full text-[11px] font-semibold gold-gradient text-[hsl(220_30%_10%)]">
+                <span className={`absolute top-4 right-4 px-3 py-1 rounded-full 
+                text-[11px] font-semibold ${propertyStatusCLassName}`}>
                     {property.property_status}
                 </span>
             </div>

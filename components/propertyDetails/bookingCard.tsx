@@ -7,12 +7,25 @@ import { useParams, usePathname, useRouter } from 'next/navigation'
 import axios, { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { useState } from 'react';
-const BookingCard = ({ id, token }: { id?: string, token?: string }) => {
+import { useQuery } from '@tanstack/react-query';
+import { getData } from '@/services/services';
+import { Property } from '@/types';
+const BookingCard = ({ property, token }: { property?: Property, token?: string }) => {
     const { companyId } = useParams<{ companyId: string }>()
     const pathName = usePathname()
     const router = useRouter()
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const returnUrl = `${pathName}`;
+    const { data: resData } = useQuery({
+        queryKey: ["bookings", property?._id],
+        queryFn: () => axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/${property?._id}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }),
+        enabled: !!token && !!property?._id,
+    })
+    console.log(resData)
     const methods = useForm({
         defaultValues: {
             name: "",
@@ -30,7 +43,7 @@ const BookingCard = ({ id, token }: { id?: string, token?: string }) => {
         if (token) {
             try {
                 setIsLoading(true)
-                const resData = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/checkout-session/${id}`, {},
+                const resData = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/checkout-session/${property?._id}`, {},
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -132,7 +145,7 @@ const BookingCard = ({ id, token }: { id?: string, token?: string }) => {
                         </button>
                     </form>
                 </FormProvider>
-                <button
+                {property?.property_status === "متاح" && <button
                     onClick={reserveProperty}
                     disabled={isLoading}
                     className="mt-3 w-full h-12 cursor-pointer rounded-xl border border-[hsl(40_65%_55%/0.5)] text-[hsl(40_70%_60%)] font-semibold flex items-center justify-center gap-2 hover:bg-[hsl(40_65%_55%/0.08)]"
@@ -143,12 +156,14 @@ const BookingCard = ({ id, token }: { id?: string, token?: string }) => {
                             <span>جاري التحويل...</span>
                         </>
                     ) : (
+
                         <>
                             <CreditCard className="w-4 h-4" />
                             <span>احجز الآن بعربون</span>
                         </>
+
                     )}
-                </button>
+                </button>}
                 {/* <div className="grid grid-cols-2 gap-3 mt-4">
                     <a href={`tel:${company?.phone ?? ""}`} className="h-11 rounded-xl border border-[hsl(40_30%_25%/0.4)] flex items-center justify-center gap-2 text-sm text-[hsl(40_20%_85%)] hover:border-[hsl(40_65%_55%/0.6)]">
                         <Phone className="w-4 h-4" /> اتصال
