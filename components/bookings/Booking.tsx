@@ -74,7 +74,10 @@ const Booking = async ({
                 {/* <span className="text-xs text-reservation-muted flex items-center gap-2"> */}
                 {/* <CreditCard className="size-4" />{reservation.paymentMethod}</span><Button variant="luxuryOutline" onClick={() => setSelected(reservation)}>تفاصيل الحجز <ArrowLeft /></Button></div> */}
             </div>
-            <DeleteReservationButton reservationId={reservation._id} token={token} />
+            <DeleteReservationButton
+                reservationId=
+                {reservation._id}
+                token={token} />
         </article>
     )
 }

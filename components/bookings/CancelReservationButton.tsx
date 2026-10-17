@@ -18,7 +18,7 @@ export default function CancelReservationButton({
         mutationKey: ["cancel-reservation", reservationId],
         mutationFn: async () => {
             await axios.patch(
-                `${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/cancel/${reservationId}`,
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/${reservationId}`,
                 {},
                 {
                     headers: {
@@ -44,7 +44,7 @@ export default function CancelReservationButton({
             onClick={() => cancelReservation()}
             disabled={isPending}
             className="absolute border p-2 rounded-full cursor-pointer
-        border-red-500 text-red-500 top-4 left-4
+        border-red-500 text-red-500 top-4 left-16
         disabled:opacity-50"
         >
             {isPending ? "جاري الإلغاء..." : "إلغاء الحجز"}
