@@ -16,8 +16,6 @@ export default async function Bookings({ params }: {
         }
     })
     const { reservations } = res.data as { reservations: any[] };
-    console.log(reservations)
-
     // const [filter, setFilter] = useState<string>("الكل");
     // const [search, setSearch] = useState("");
     // const [sort, setSort] = useState("newest");
@@ -54,10 +52,10 @@ export default async function Bookings({ params }: {
             </div> */}
 
             <div className="space-y-4">
-                {reservations.map((reservation) =>
-                    <Booking key={reservation._id}
+                {reservations.map((reservation) => {
+                    return reservation.stripePaymentIntentId && <Booking key={reservation._id}
                         reservation={reservation} />
-                )}
+                })}
                 {/* {visible.length === 0 && <div className="py-16 text-center"><CalendarCheck2 className="size-12 text-reservation-gold mx-auto mb-5" /><h3 className="font-heading text-xl font-bold mb-3">{items.length === 0 ? "عقارك القادم ينتظرك" : "لا توجد حجوزات مطابقة"}</h3><p className="text-sm text-reservation-muted mb-6">{items.length === 0 ? "لم تحجز أي عقار بعد." : "جرّب تغيير البحث أو حالة الحجز."}</p><Button asChild variant="luxury"><Link to="/app/properties">تصفح العقارات <ArrowUpLeft /></Link></Button></div>} */}
             </div>
         </div>

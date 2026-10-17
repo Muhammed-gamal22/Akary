@@ -31,7 +31,6 @@ const BrowseProperties = () => {
     })
     const totalPages = resData?.pages || 0;
     const properties = resData?.properties || [];
-    console.log(properties)
     return (
 
         <div className="container mx-auto">
